@@ -255,6 +255,7 @@ $ java -jar picard.jar CollectHsMetrics \
 - File_prep.sh
 - Preprocessing.sh
 - Panel_analysis.sh
+- Tarpan.sh
 
 ###### NOTE:  We performed the analysis in the high performance cluster using Slurm resource manager. 
  - Shell script info:
@@ -272,7 +273,7 @@ $ java -jar picard.jar CollectHsMetrics \
 	#SBATCH --array=1-10
 ```
 #
-The jobs were run in parallel for all the samples using #SBATCH --array option. [I run the analysis for 10 samples. Remember to change this according to your samples. Also, you can use 1-5,7,8 etc., if you need to run the pipeline for some of the samples in your list.]
+The job will run in parallel for all the samples using #SBATCH --array option. [I run the analysis for 10 samples. Remember to change this according to your samples. Also, you can use 1-5,7,8 etc., if you need to run the pipeline for some of the samples in your list.]
 The sample names were saved as text file.
 
 ### [TarPan](https://github.com/parvathisudha/tarpan)
