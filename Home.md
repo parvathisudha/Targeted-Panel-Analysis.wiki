@@ -256,7 +256,7 @@ $ java -jar picard.jar CollectHsMetrics \
 - File_prep.sh
 - Preprocessing.sh
 - Panel_analysis.sh
-- Tarpan.sh
+- Tarpan_db.sh
 
 ###### NOTE:  We performed the analysis in the high performance cluster using Slurm resource manager. 
  - Shell script info:
