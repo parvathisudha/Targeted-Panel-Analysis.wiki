@@ -16,6 +16,7 @@ Welcome to the Targeted-Panel-Analysis wiki!
 - [bam-readcount](https://gist.github.com/ckandoth/87ba44948cb747916f8d#file-build_bam_readcount-txt)
 - [VEP-v101.0](https://useast.ensembl.org/info/docs/tools/vep/script/vep_download.html)
 - [cnvkit](https://cnvkit.readthedocs.io/en/stable/quickstart.html)
+- [ichorCNA](https://github.com/broadinstitute/ichorCNA)
  #### For [TarPan Viewer](https://github.com/parvathisudha/tarpan)
 - [SQLite](https://www.sqlite.org/index.html)
 - [DB Viewer](https://sqlitebrowser.org/)
@@ -233,6 +234,22 @@ $ /$path/cnvkit.py coverage $path_to_bam_folder/sample1_normal_final.bam /$path_
 # or
 $ /$Path_to_cnvkit_folder/cnvkit/cnvkit.py batch /$path_to_bam_folder/sample1_tumor_final.bam --normal /$path_to_bam_folder/sample1_normal_final.bam --targets /$path_to_bed_files/Mut_Trans_annot.bed --access /$path_to_cnvkit_folder/cnvkit/data/access-5k-mappable.hg19.bed --fasta /$path_to_hg38_folder/hg38_chr.fa --output-reference /$path_to_cnvkit_output_folder /my_reference.cnn --output-dir /$path_to_cnvkit_output_folder/sample1
 ```
+##### [ichorCNA](https://github.com/broadinstitute/ichorCNA/wiki) - Copy number analysis
+* ##### https://github.com/broadinstitute/ichorCNA/wiki/Installation
+* ##### HMMcopy (for readCounter) 
+```sh
+#Run samtools index for tumor and normal sample
+samtools index sample_bam
+#Compute readcount for tumor and normal sample
+$ HMMcopy/HMMcopy/bin/readCounter --window 100000 --chromosome "chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY" sample_bam > $path_to_cnvkit_output_folder/Sample_WIG/${SAMPLE_ID}"_w100000.wig"
+```
+* ##### https://github.com/broadinstitute/ichorCNA/wiki/Usage
+```sh
+$ Rscript $ichor_path/scripts/runIchorCNA.R --id $Tumor_ID --WIG $Tumor_wig --NORMWIG $Normal_wig --gcWig /$path_Tools/Homo_sapiens_assembly38_w100000.gc.wig --genomeStyle UCSC --genomeBuild hg38 --centromere $ichor_path/inst/extdata/GRCh38.GCA_000001405.2_centromere_acen.txt --outDir .
+# Myeloma panel data were re-analyzed using iChorCNA using a 500 kb sliding window across the genome
+# Flow cytometry purity values were used to improve ploidy and copy number determination. " -normal [0.10-0.99] --ploidy=[1-4] "
+```
+
 ##### [HSMetrics](https://gatk.broadinstitute.org/hc/en-us/articles/360036856051-CollectHsMetrics-Picard-): using CollectHsMetrics (Picard)
  - This tool requires an aligned SAM or BAM file as well as bait and target interval files in Picard interval_list format. You should use the bait and interval files that correspond to the capture kit that was used to generate the capture libraries for sequencing, which can generally be obtained from the kit manufacturer. If the baits and target intervals are provided in BED format, you can convert them to the Picard interval_list format using Picard's BedToInterval tool. 
  - NOTE: Please use picard-2.10.0 as the headers for the newer versions will be different and then it might be difficult to add the metrics file in the TarPan database.
