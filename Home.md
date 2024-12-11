@@ -240,9 +240,12 @@ $ /$Path_to_cnvkit_folder/cnvkit/cnvkit.py batch /$path_to_bam_folder/sample1_tu
 ```sh
 #Run samtools index for tumor and normal sample
 samtools index sample_bam
+#Generating the Genome Reference GC Content File 
+$ HMMCOPY_DIR/bin/gcCounter Homo_sapiens_assembly38.primary_assembly.fa > Homo_sapiens_assembly38_w500000.gc.wig
 #Compute readcount for tumor and normal sample
-$ HMMcopy/HMMcopy/bin/readCounter --window 100000 --chromosome "chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY" sample_bam > $path_to_cnvkit_output_folder/Sample_WIG/${SAMPLE_ID}"_w100000.wig"
+$ HMMcopy/HMMcopy/bin/readCounter --window 500000 --chromosome "chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY" sample_bam > $path_to_cnvkit_output_folder/Sample_WIG/${SAMPLE_ID}"_w500000.wig"
 ```
+
 * ##### https://github.com/broadinstitute/ichorCNA/wiki/Usage
 ```sh
 $ Rscript $ichor_path/scripts/runIchorCNA.R --id $Tumor_ID --WIG $Tumor_wig --NORMWIG $Normal_wig --gcWig /$path_Tools/Homo_sapiens_assembly38_w100000.gc.wig --genomeStyle UCSC --genomeBuild hg38 --centromere $ichor_path/inst/extdata/GRCh38.GCA_000001405.2_centromere_acen.txt --outDir .
